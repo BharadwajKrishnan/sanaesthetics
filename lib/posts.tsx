@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CoconutHalves, HeroGarnish, PhotoTags, WholeSpices, type PhotoTag } from "@/components/Artwork";
+import { HeroGarnish, PhotoTags, WholeSpices, type PhotoTag } from "@/components/Artwork";
 import { Zoomable } from "@/components/Zoomable";
 import { articleLink } from "@/lib/articles";
 import { Dabba } from "@/components/BrassDabba";
@@ -741,10 +741,8 @@ export const posts: Post[] = [
       "Grated over a poriyal, ground into a kootu, pressed into milk, roasted for a masala or poured as oil: the many forms coconut takes in Sandhya's kitchen, its place beyond it, and the green chilli it so often keeps company with.",
     teaser:
       "Grated, ground, roasted, pressed into milk or poured as oil, it is never quite the same ingredient twice. And why does it get on so well with green chilli?",
-    coverAlt: "A drawing of a coconut broken in two, with grated coconut and two green chillies in front of it",
-    // No photo yet: the cover is drawn, and the teaser borrows the coconut from the pairing article's drawing.
-    Cover: CoconutHalves,
-    teaserPicture: { src: "/images/coconut-teaser.webp", alt: "A drawn coconut broken in two, with grated coconut in front of it", width: 308, height: 308 },
+    cover: "/images/coconut-green-chilli-bowl.webp",
+    coverAlt: "A steel bowl of freshly grated coconut with four green chillies laid across it, on a wooden board, seen from above",
     readingTime: "3 min read",
     Body: CoconutBody,
   },
