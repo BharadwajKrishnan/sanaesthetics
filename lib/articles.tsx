@@ -690,6 +690,181 @@ function FatBody() {
   );
 }
 
+// How the same pairing changes with preparation. The subject of the workshops and classes, so shown blurred, as the author asked in her comment.
+const PAIRING_PREPARATIONS = [
+  {
+    title: "Freshly ground",
+    body: "When coconut and green chilli are ground together, their flavours become evenly distributed. The coconut provides body, while the chilli spreads its heat and fresh aroma throughout the mixture. This is the familiar foundation of many South Indian coconut chutneys.",
+  },
+  {
+    title: "Combined with cumin",
+    body: "Adding cumin introduces another aromatic dimension. Its warm, earthy notes complement the freshness of green chilli and the mild sweetness of coconut. This combination is commonly used in ground pastes for kootu and vegetable preparations.",
+  },
+  {
+    title: "Added to cooked dishes",
+    body: "When a coconut and green chilli paste is added to a simmering dish, the flavours become more integrated. The heat of cooking changes the intensity of some fresh aromas, while the coconut contributes thickness and texture.",
+  },
+  {
+    title: "Added towards the end",
+    body: "Freshly grated coconut and chopped green chilli added towards the end of cooking can preserve more of their fresh character. The result is different from a paste that has been cooked for a longer time.",
+  },
+];
+
+function PairingBody() {
+  return (
+    <>
+      <p>
+        Some of the most interesting flavour combinations are also the simplest. In South Indian cooking, coconut and green chilli are two
+        familiar ingredients that often come together in chutneys, kootu, vegetable preparations and spice pastes.
+      </p>
+      <p>
+        At first glance, they may seem like an unlikely pair. Coconut is mild, slightly sweet and rich, while green chilli brings sharp
+        heat and a fresh, green aroma. Yet, when combined, they create a flavour that feels balanced and complete.
+      </p>
+      <p className="font-serif text-2xl font-medium text-ink">What makes this combination work so well?</p>
+
+      <h2>Coconut: More Than Just Creaminess</h2>
+      <p>
+        <a href="/newsletter/coconut-a-staple-in-my-kitchen" target="_blank" rel="noopener" className="font-medium text-maroon underline decoration-maroon/40 underline-offset-[5px] hover:decoration-maroon">
+          Coconut
+        </a>{" "}
+        is an interesting ingredient because its composition changes the way it behaves in different preparations.
+      </p>
+      <p>
+        Fresh coconut contains <strong>water, dietary fibre, natural sugars and a considerable amount of fat.</strong> This combination
+        gives it its characteristic texture, mild sweetness and rich mouthfeel.
+      </p>
+      {/* The author asked for "kootu" here to link to the kootu recipe: link it once that recipe is on the site. */}
+      <p>
+        When we grind fresh coconut with water, the process breaks down its structure and releases fat into the mixture. This contributes
+        to the smooth, creamy texture we experience in coconut chutney or a kootu paste.
+      </p>
+      <p>
+        Coconut milk offers another example. <strong>It is an emulsion</strong>: tiny droplets of coconut fat are dispersed in a
+        water-based liquid. This gives coconut milk its characteristic richness and creamy appearance.
+      </p>
+      <p>Coconut contains triglycerides, which are molecules made up of glycerol and three fatty acids.</p>
+      <p>
+        <a {...articleLink("why-does-fat-carry-flavour")} className="font-medium text-maroon underline decoration-maroon/40 underline-offset-[5px] hover:decoration-maroon">
+          Fat also plays an important role in flavour.
+        </a>{" "}
+        Many aroma compounds are fat-soluble, meaning they can dissolve more readily in fat than in water. The fat in coconut can
+        therefore help carry and distribute certain aroma compounds through a dish.
+      </p>
+      <p>
+        This is one reason <strong>coconut contributes more than just thickness.</strong> It influences how a dish feels in the mouth and
+        how its aromas are experienced.
+      </p>
+
+      <h2>Green Chilli: The Freshness Behind the Heat</h2>
+      <p>
+        Green chilli brings a completely different character to the combination. Its most familiar feature is pungency, the sensation we
+        commonly describe as heat. This is mainly due to a compound called <strong>capsaicin</strong>.
+      </p>
+      <p>
+        Unlike the five basic tastes — sweet, sour, salty, bitter and umami — chilli heat is not technically a taste. It is a{" "}
+        <strong>chemical sensation</strong> detected by sensory receptors.
+      </p>
+      {/* Boxed, as the author asked in her comment on this paragraph. */}
+      <aside className="my-8 rounded-r-xl border-l-4 border-maroon bg-parchment p-6 sm:p-7">
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-maroon">How we feel the heat</p>
+        <p className="mt-3 text-left font-serif text-[1.35rem] font-medium leading-snug text-ink">
+          Capsaicin interacts with a receptor called <strong className="font-semibold text-maroon">TRPV1</strong>, which is also involved in
+          detecting high temperatures. When capsaicin activates this receptor, our nervous system interprets the signal as a burning or hot
+          sensation.
+        </p>
+      </aside>
+      <p>
+        Capsaicin is relatively hydrophobic, meaning it has limited solubility in water. It has greater affinity for fatty environments
+        than for water.
+      </p>
+      <p>
+        But green chilli offers more than heat. Fresh green chillies contain volatile aroma compounds that contribute to their
+        characteristic fresh, grassy and green notes. These aromas are particularly noticeable when the chilli is freshly cut, crushed or
+        ground. The intensity of heat and aroma can vary depending on the chilli variety, its maturity and how it is prepared.
+      </p>
+
+      <h2>Why Do Coconut and Green Chilli Work Together?</h2>
+      <p>Coconut and green chilli contribute different qualities to a dish:</p>
+      <ul className="mt-5 grid gap-3">
+        <li className="flex items-baseline gap-3">
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-brass" />
+          <span>
+            <strong>Coconut:</strong> mild sweetness, richness, creamy texture and a gentle aroma.
+          </span>
+        </li>
+        <li className="flex items-baseline gap-3">
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-brass" />
+          <span>
+            <strong>Green chilli:</strong> pungency, fresh green aroma and sharpness.
+          </span>
+        </li>
+      </ul>
+      <p>
+        The richness of coconut gives the combination a rounded mouthfeel, while green chilli adds contrast and liveliness. The mild
+        sweetness of coconut also provides a pleasant counterpoint to the chilli&apos;s sharp heat.
+      </p>
+      <p>
+        It is important to understand that coconut does not simply cancel out chilli heat. Capsaicin is fat-soluble, so fat can help
+        disperse it through a preparation, but it does not chemically neutralise the capsaicin. The sensation of heat can still remain.
+      </p>
+      <p>
+        Instead, the combination works because of contrast:{" "}
+        <strong>one ingredient brings richness and softness, while the other brings freshness and pungency.</strong>
+      </p>
+      <p>
+        This is an example of how flavour balance is not necessarily about making every sensation equally strong. It is about allowing
+        different characteristics to complement one another.
+      </p>
+
+      <h2>How Preparation Changes the Pairing</h2>
+      <p>The same ingredients can therefore create different flavour experiences depending on when and how they are added.</p>
+      {/* Blurred, as the author asked in her comment on these four sections: this is what the workshops and classes are for. */}
+      <div className="relative mt-6 overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none select-none space-y-6 bg-parchment px-6 py-8 text-base leading-relaxed blur-[5px] sm:px-8">
+          {PAIRING_PREPARATIONS.map((row) => (
+            <div key={row.title}>
+              <p className="font-serif text-xl font-semibold text-ink">{row.title}</p>
+              <p className="mt-2">{row.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center p-4">
+          <aside className="w-full max-w-xl rounded-r-xl border-l-4 border-maroon bg-cream p-6 shadow-xl shadow-ink/15 sm:p-8">
+            <p className="text-left font-serif text-2xl font-semibold">This is what we get to do in my workshops and classes.</p>
+            <p className="mt-3 leading-relaxed text-ink/85">
+              We grind, cook and finish with coconut and green chilli in different ways, and taste how the same two ingredients change
+              each time.
+            </p>
+            <p className="mt-4">
+              <Link href="/#sessions" className="font-medium text-maroon underline decoration-maroon/40 underline-offset-[5px] hover:decoration-maroon">
+                See the sessions
+              </Link>
+            </p>
+          </aside>
+        </div>
+      </div>
+
+      <h2>Bringing It All Together</h2>
+      <p>
+        The combination of coconut and green chilli is a lovely example of how traditional cooking brings together ingredients with
+        contrasting characteristics.
+      </p>
+      <p>
+        Coconut contributes fat, texture and mild sweetness. Green chilli contributes pungency and fresh aroma. Together, they create a
+        combination that is familiar in our kitchens but also interesting from a flavour science perspective.
+      </p>
+      <p>
+        Perhaps this is what makes traditional food so fascinating. We may not always think about the chemistry while cooking, but the
+        principles of flavour, aroma and texture are already at work in the ingredients we use every day.
+      </p>
+      <p className="font-serif text-2xl font-semibold text-ink">
+        Sometimes, understanding the science behind a familiar combination makes us appreciate it even more.
+      </p>
+    </>
+  );
+}
+
 export const articles: Article[] = [
   {
     slug: "when-ingredients-meet-heat",
@@ -738,6 +913,19 @@ export const articles: Article[] = [
     coverAlt: "A drawn kadai of tempering over a flame, with aroma molecules rising from the hot oil",
     readingTime: "4 min read",
     Body: FatBody,
+  },
+  {
+    slug: "the-science-behind-a-beautiful-pairing",
+    title: "The Science Behind a Beautiful Pairing",
+    eyebrow: "Flavour science · Coconut and green chilli",
+    excerpt:
+      "Coconut is mild, sweet and rich; green chilli is sharp, fresh and hot. What the fat in one and the capsaicin in the other are doing, why coconut does not simply cancel the heat, and why the two feel complete together.",
+    cover: "/images/coconut-green-chilli.webp",
+    coverAlt:
+      "Coconut and green chilli, a perfect pair, as a drawing: a halved coconut beside the structure of a triglyceride, glycerol plus three fatty acids; a green chilli beside the structure of capsaicin and the TRPV1 receptor it activates, sending a heat signal; and a bowl of coconut chutney where coconut brings richness and smooth texture and green chilli brings pungency and fresh aroma",
+    coverAspect: "aspect-[3/2]",
+    readingTime: "4 min read",
+    Body: PairingBody,
   },
 ];
 

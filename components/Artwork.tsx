@@ -310,3 +310,41 @@ export function WholeSpices() {
     </svg>
   );
 }
+
+const GRATED = scatter(90, 17, 210, 60);
+
+// Issue 6: a coconut broken in two, grated coconut in front and a pair of green chillies.
+export function CoconutHalves() {
+  return (
+    <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 h-full w-full">
+      <circle cx="142" cy="150" r="86" fill="#5c3a22" />
+      <circle cx="142" cy="150" r="86" fill="#8a5a34" opacity="0.45" />
+      <g stroke="#3a2416" strokeWidth="1.6" fill="none" opacity="0.7" strokeLinecap="round">
+        <path d="M80 110Q120 80 170 66" />
+        <path d="M68 150Q110 110 190 84" />
+        <path d="M72 190Q120 140 214 112" />
+        <path d="M96 220Q140 180 200 150" />
+      </g>
+      <circle cx="228" cy="206" r="100" fill="#4a2e1b" />
+      <circle cx="228" cy="206" r="90" fill="#f6f2ea" />
+      <circle cx="228" cy="206" r="60" fill="#e6dfd0" />
+      <circle cx="235" cy="213" r="49" fill="#f1ebdf" />
+      <circle cx="228" cy="206" r="90" fill="none" stroke="#d9d1c0" strokeWidth="2" opacity="0.7" />
+      <g transform="translate(70 300)">
+        {GRATED.map((g, i) => (
+          <ellipse key={i} cx={g.x} cy={g.y} rx="5" ry="1.6" transform={`rotate(${g.r} ${g.x} ${g.y})`} fill={i % 4 ? "#f6f2ea" : "#e0d8c8"} />
+        ))}
+      </g>
+      {[
+        { x: 170, y: 356, rot: -14 },
+        { x: 186, y: 380, rot: 4 },
+      ].map((c) => (
+        <g key={c.y} transform={`translate(${c.x} ${c.y}) rotate(${c.rot})`}>
+          <path d="M0 0C34-9 86-6 128 16C92 6 42 10 2 9Z" fill="#4f8a2e" />
+          <path d="M10 2C40-3 80 0 110 10" stroke="#8fc46a" strokeWidth="2" fill="none" opacity="0.6" />
+          <path d="M0 4Q-10 2-16-8" stroke="#35591f" strokeWidth="4" strokeLinecap="round" fill="none" />
+        </g>
+      ))}
+    </svg>
+  );
+}

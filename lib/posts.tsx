@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HeroGarnish, PhotoTags, WholeSpices, type PhotoTag } from "@/components/Artwork";
+import { CoconutHalves, HeroGarnish, PhotoTags, WholeSpices, type PhotoTag } from "@/components/Artwork";
 import { Zoomable } from "@/components/Zoomable";
 import { articleLink } from "@/lib/articles";
 import { Dabba } from "@/components/BrassDabba";
@@ -555,6 +555,93 @@ function DeepavaliBody() {
   );
 }
 
+// Issue 6: the forms coconut takes in the kitchen, each with what it brings to a dish.
+const COCONUT_FORMS = [
+  { name: "Freshly grated coconut", note: "A familiar finishing touch in many poriyals and vegetable dishes. It adds texture, a gentle sweetness and a fresh coconut aroma. Sometimes, a spoonful added at the end is all a dish needs." },
+  { name: "Ground coconut", note: "Coconut ground with green chillies, cumin or other spices forms the base of many kootu and kurma preparations. Apart from contributing flavour, it helps thicken the gravy and gives it a smooth, rounded texture." },
+  { name: "Coconut milk", note: "Coconut milk brings richness and creaminess to a dish. It is used in different ways across South Indian cooking, particularly in certain vegetable gravies, stews and festive preparations." },
+  { name: "Roasted coconut", note: "Heat changes coconut quite dramatically. Roasting brings out a deeper, toasted aroma and a nutty character. In some preparations, roasted coconut is ground with spices to create a distinctive masala base." },
+  { name: "Coconut oil", note: "Coconut oil has a characteristic aroma and flavour of its own. It is used in several South Indian preparations, particularly in certain regional cuisines, where it contributes to the identity of the dish." },
+];
+
+function CoconutBody() {
+  return (
+    <>
+      <p>
+        Coconut is more than just an ingredient. It is one of those staples that finds its way into most of my recipes, although
+        often in very different forms. It could be freshly grated coconut added to a simple poriyal, a coconut and spice paste
+        ground for kootu, rich coconut milk in a kurma, or coconut oil used for tempering. Each form brings something different to
+        the dish.
+      </p>
+      <p>
+        Coconut&apos;s place in our homes goes beyond the kitchen. It also holds cultural and religious significance in South
+        Indian traditions. A whole coconut is offered during prayers and on auspicious occasions as a symbol of devotion and good
+        beginnings. In some traditions, coconut shells are also used as the base for small <em>vilakku</em> (lamps), with oil and a
+        cotton wick.
+      </p>
+      <p>
+        What I find fascinating about coconut is its versatility. The same ingredient can contribute different flavours, textures
+        and aromas depending on the form in which it is used and how it is prepared. It can bring freshness, sweetness, creaminess
+        or a deep, toasted aroma to a dish.
+      </p>
+
+      <h2>One Coconut, Many Possibilities</h2>
+      <p>In traditional South Indian cooking, coconut is rarely limited to one particular preparation.</p>
+      <dl className="mt-6 divide-y divide-line border-y border-line">
+        {COCONUT_FORMS.map((row) => (
+          <div key={row.name} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-5">
+            <dt className="font-serif text-xl font-semibold text-maroon">{row.name}</dt>
+            <dd className="leading-relaxed text-ink/80">{row.note}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="font-serif text-2xl font-medium">
+        In my kitchen, coconut is not just a garnish or an occasional addition. It is an ingredient that quietly supports the
+        flavour, texture and identity of many dishes.
+      </p>
+
+      <h2>A Favourite Pairing: Coconut and Green Chilli</h2>
+      <p>
+        Coconut also pairs beautifully with several other ingredients. One combination I frequently reach for in my kitchen is
+        coconut and green chilli.
+      </p>
+      <p>
+        There is something wonderful about how these two ingredients work together. Fresh coconut has a mild sweetness, a gentle
+        aroma and a rich texture. Green chillies, on the other hand, bring a fresh, sharp heat along with their characteristic
+        green aroma.
+      </p>
+      {/* The author asked for "coconut-based kootu" to link to the kootu recipe: wrap it in RecipeLink once that recipe is on the site. */}
+      <p>
+        Think of a simple coconut chutney or a coconut-based kootu. The coconut brings body and a gentle sweetness, while the green
+        chilli adds a lively heat. Neither has to overpower the other. Together, they create a lovely balance of richness,
+        freshness and pungency.
+      </p>
+      <p>
+        For me, this is a reminder that a good flavour combination does not always need a long list of ingredients. Sometimes, two
+        familiar ingredients are all it takes to create something memorable.
+      </p>
+      <p>
+        <a {...articleLink("the-science-behind-a-beautiful-pairing")} className="font-medium text-maroon underline decoration-maroon/40 underline-offset-[5px] hover:decoration-maroon">
+          But what makes these two ingredients work so well together?
+        </a>{" "}
+        There is an interesting science behind this pairing, from the fat and creamy texture of coconut to the capsaicin
+        responsible for the heat of green chilli.
+      </p>
+
+      <h2>A Small Ingredient with a Big Role</h2>
+      <p>
+        Coconut is a wonderful reminder that flavour is not always created by adding more spices. Sometimes, it is the way an
+        ingredient is prepared, ground, heated or combined with another ingredient that makes all the difference.
+      </p>
+      <p>
+        From a simple poriyal to a rich kurma, and from everyday cooking to religious offerings, coconut continues to find its
+        place in so many aspects of our lives.
+      </p>
+      <p className="font-serif text-2xl font-medium">Perhaps that is what makes it such a staple in my kitchen.</p>
+    </>
+  );
+}
+
 export const posts: Post[] = [
   {
     slug: "arusuvai-where-tradition-meets-taste",
@@ -645,6 +732,21 @@ export const posts: Post[] = [
     teaserPicture: { src: "/images/deepavali-teaser.webp", alt: "Paruppu poli, a basket of ribbon pakoda and a bowl of vellai appam on the Deepavali table", width: 840, height: 520 },
     readingTime: "4 min read",
     Body: DeepavaliBody,
+  },
+  {
+    slug: "coconut-a-staple-in-my-kitchen",
+    title: "Coconut: A Staple in My Kitchen",
+    eyebrow: "Issue 6",
+    excerpt:
+      "Grated over a poriyal, ground into a kootu, pressed into milk, roasted for a masala or poured as oil: the many forms coconut takes in Sandhya's kitchen, its place beyond it, and the green chilli it so often keeps company with.",
+    teaser:
+      "Grated, ground, roasted, pressed into milk or poured as oil, it is never quite the same ingredient twice. And why does it get on so well with green chilli?",
+    coverAlt: "A drawing of a coconut broken in two, with grated coconut and two green chillies in front of it",
+    // No photo yet: the cover is drawn, and the teaser borrows the coconut from the pairing article's drawing.
+    Cover: CoconutHalves,
+    teaserPicture: { src: "/images/coconut-teaser.webp", alt: "A drawn coconut broken in two, with grated coconut in front of it", width: 308, height: 308 },
+    readingTime: "3 min read",
+    Body: CoconutBody,
   },
 ];
 
