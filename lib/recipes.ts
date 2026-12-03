@@ -50,6 +50,8 @@ export type Recipe = {
   // linking to a flavour science article.
   tips: string[];
   tipsLink?: { text: string; articleSlug: string };
+  // A short note on how the ingredients work together, shown in its own box under the kitchen tips.
+  flavourNote?: string;
   // The newsletter issue that talks about this dish, and why it is worth reading after the recipe.
   issueSlug?: string;
   readMore?: string;
@@ -563,6 +565,60 @@ export const recipes: Recipe[] = [
     ],
     issueSlug: "deepavali-in-my-home",
     readMore: "Legiyam closes the Deepavali meal at home. Issue 5, the festive edition, is about those mornings, and the potluck table this year's batch was made for.",
+  },
+  {
+    slug: "groundnut-chutney",
+    title: "Groundnut Chutney",
+    tamil: "வேர்க்கடலை சட்னி",
+    category: "side-dish",
+    eyebrow: "Roasted groundnuts, coconut and red chilli · For idli, dosa and pongal",
+    summary:
+      "Roasted groundnuts ground with a little coconut, dried red chillies and onion, finished with a mustard and curry leaf tempering: a slightly special alternative to the everyday chutneys.",
+    cover: "/images/groundnut-chutney.webp",
+    coverAlt: "A mound of ven pongal topped with fried cashews and curry leaves, sitting in a pool of pale groundnut chutney flecked with mustard seeds",
+    intro: [
+      "A simple South Indian chutney made with roasted groundnuts, red chillies, onion and a little coconut. Groundnuts bring a lovely roasted, nutty flavour, while coconut adds a gentle sweetness and a smooth texture. Onion gives the chutney a little extra depth.",
+      "In my home, this is usually made as a slightly special alternative to the everyday onion or coconut chutneys. But personally, I think I enjoy this one even more than the others. The combination of roasted groundnuts, coconut and red chillies makes it particularly flavourful, and I always find myself reaching for a little extra!",
+    ],
+    serve: "Serve with idli, dosa or ven pongal.",
+    serves: "4",
+    prepTime: "5 minutes",
+    cookTime: "10 minutes",
+    ingredients: [
+      {
+        group: "For the chutney",
+        items: [
+          "½ cup roasted groundnuts (peanuts)",
+          "2 tbsp freshly grated coconut",
+          "2 to 3 dried red chillies",
+          "½ small onion, roughly chopped",
+          "1 small garlic clove (optional)",
+          "Salt, to taste",
+          "Water, as needed",
+        ],
+      },
+      {
+        group: "For the tempering",
+        items: ["1 tsp oil (of your choice)", "½ tsp mustard seeds", "½ tsp urad dal", "A few curry leaves", "A pinch of asafoetida (hing)"],
+      },
+    ],
+    steps: [
+      "If using raw groundnuts, dry-roast them over medium-low heat until aromatic and cooked through. Allow them to cool and remove the skins if preferred. I use the already roasted ones.",
+      "Heat a little oil in a pan. Add the dried red chillies and roast briefly until aromatic.",
+      "Add the chopped onion and sauté until softened. If using garlic, add it along with the onion.",
+      "Add the groundnuts, grated coconut, sautéed onion and chillies, and salt to a mixer jar.",
+      "Add water gradually and grind to a smooth or slightly coarse consistency, according to your preference.",
+      "Transfer the chutney to a serving bowl. I generally like it with a slightly watery consistency.",
+      "For the tempering, heat the oil in a small pan. Add the mustard seeds and allow them to splutter. Add the urad dal, curry leaves and asafoetida.",
+      "Pour the tempering over the chutney and mix gently.",
+    ],
+    tips: [
+      "Already roasted groundnuts save a step. If you start from raw ones, roast them slowly and let them cool before grinding, and take the skins off if you prefer a paler chutney.",
+      "Add the water a little at a time while grinding. Smooth or slightly coarse, thick or watery: the consistency is yours to choose.",
+      "The garlic is optional. Leave it out for a milder chutney, or add it with the onion for a little more depth.",
+    ],
+    flavourNote:
+      "Groundnuts provide the dominant roasted, nutty character. Even though coconut is added in a smaller quantity, it contributes gentle sweetness and a fuller texture. Onion adds another layer of savoury flavour, bringing the ingredients together.",
   },
 ];
 

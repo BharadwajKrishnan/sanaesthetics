@@ -151,6 +151,13 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
                     </ul>
                   </div>
 
+                  {recipe.flavourNote && (
+                    <div className="reveal mt-6 rounded-r-xl border-l-4 border-brass bg-parchment py-4 pl-5 pr-5 sm:pl-7">
+                      <h3 className="font-serif text-2xl font-semibold">A little flavour note</h3>
+                      <p className="mt-3 text-[0.95rem] leading-relaxed text-ink/85">{recipe.flavourNote}</p>
+                    </div>
+                  )}
+
                   {related && (
                     <div className="reveal mt-10 border-t border-line pt-7">
                       <Eyebrow className="text-maroon">Read more</Eyebrow>
