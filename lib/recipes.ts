@@ -11,6 +11,8 @@ export const recipeCategories = [
 
 export type RecipeCategory = (typeof recipeCategories)[number]["id"];
 
+export type Step = string | { text: string; aside: { title: string; text: string } };
+
 export type Recipe = {
   slug: string;
   title: string;
@@ -34,7 +36,7 @@ export type Recipe = {
   photoTags?: PhotoTag[];
   // A short clip under the method, muted and looping: path under public/, with a line saying what it shows.
   video?: { src: string; caption: string };
-  // A stretch wrapped in ** is shown in bold.
+  // A stretch wrapped in ** is shown in bold, and [text](/recipes/slug) is a link.
   intro: string[];
   serve?: string;
   // How many the recipe feeds and how long it takes, shown under the story. Every recipe gives the two times and
@@ -44,8 +46,9 @@ export type Recipe = {
   prepTime: string;
   cookTime: string;
   ingredients: { group: string; items: string[] }[];
-  // Plain steps, without a bold label in front: the numbers do that job.
-  steps: string[];
+  // Plain steps, without a bold label in front: the numbers do that job. A step can carry a small box under it, for
+  // another way of doing that step (the Instant Pot, say).
+  steps: Step[];
   // The "Kitchen tips" box under the method, the same on every recipe. `tipsLink` closes the last tip with a sentence
   // linking to a flavour science article.
   tips: string[];
@@ -580,7 +583,7 @@ export const recipes: Recipe[] = [
       "A simple South Indian chutney made with roasted groundnuts, red chillies, onion and a little coconut. Groundnuts bring a lovely roasted, nutty flavour, while coconut adds a gentle sweetness and a smooth texture. Onion gives the chutney a little extra depth.",
       "In my home, this is usually made as a slightly special alternative to the everyday onion or coconut chutneys. But personally, I think I enjoy this one even more than the others. The combination of roasted groundnuts, coconut and red chillies makes it particularly flavourful, and I always find myself reaching for a little extra!",
     ],
-    serve: "Serve with idli, dosa or ven pongal.",
+    serve: "Serve with idli, dosa or [ven pongal](/recipes/ven-pongal).",
     serves: "4",
     prepTime: "5 minutes",
     cookTime: "10 minutes",
@@ -619,6 +622,62 @@ export const recipes: Recipe[] = [
     ],
     flavourNote:
       "Groundnuts provide the dominant roasted, nutty character. Even though coconut is added in a smaller quantity, it contributes gentle sweetness and a fuller texture. Onion adds another layer of savoury flavour, bringing the ingredients together.",
+  },
+  {
+    slug: "ven-pongal",
+    title: "Ven Pongal",
+    tamil: "வெண் பொங்கல்",
+    category: "main-dish",
+    eyebrow: "Rice and moong dal · A comforting breakfast",
+    summary:
+      "Rice and moong dal cooked together until soft and creamy, with a generous ghee tempering of black pepper, cumin, ginger, cashews and curry leaves. Simple, nourishing and full of flavour.",
+    cover: "/images/ven-pongal.webp",
+    coverAlt: "A rounded mound of ven pongal on a white plate, topped with a ghee tempering of fried cashews, crushed pepper, cumin and curry leaves",
+    intro: [
+      "**Ven Pongal** is a comforting South Indian breakfast made with rice and moong dal, cooked together until soft and creamy. It is gently flavoured with black pepper, cumin, ginger and curry leaves, with a generous tempering of [ghee](/recipes/homemade-ghee). Simple, nourishing and full of flavour, it is often served with chutney, sambar or gothsu.",
+      "One of my favourite ways to enjoy Ven Pongal is with [groundnut chutney](/recipes/groundnut-chutney). The roasted, nutty flavour of the groundnuts, along with the subtle sweetness of coconut and the heat of red chillies, makes a wonderful contrast to the soft, mellow Pongal. It is a combination that never disappoints and, for me, has a real wow factor!",
+    ],
+    serves: "2",
+    prepTime: "20 minutes",
+    cookTime: "25 minutes",
+    ingredients: [
+      {
+        group: "For the pongal",
+        items: ["½ cup raw rice", "¼ cup split yellow moong dal", "3 to 3½ cups water (adjust according to the desired consistency)", "Salt, to taste"],
+      },
+      {
+        group: "For the tempering",
+        items: [
+          "2 tbsp ghee",
+          "1 tsp black peppercorns, coarsely crushed",
+          "1 tsp cumin seeds",
+          "1 tsp finely chopped ginger",
+          "10 to 12 cashew nuts",
+          "A few curry leaves",
+          "A pinch of asafoetida (hing)",
+        ],
+      },
+    ],
+    steps: [
+      "Wash the rice and moong dal together two or three times and drain.",
+      "In a dry pan, lightly roast the moong dal until it releases a pleasant aroma. Take care not to brown it too much.",
+      {
+        text: "Transfer the rice and roasted dal to a pressure cooker. I normally soak them for 15 minutes. Add water and cook until both are very soft and easily mashable. This usually takes around 4 to 5 whistles, depending on the cooker.",
+        aside: { title: "Instant Pot method", text: "Use the pressure cook setting for around 6 to 7 minutes, and release the pressure naturally." },
+      },
+      "Once the pressure releases naturally, open the cooker and mash the mixture gently. Add a little hot water if needed to achieve a soft, creamy consistency. Add salt and mix well.",
+      "Heat ghee in a small pan. Add the cashew nuts and fry until golden.",
+      "Add the crushed black pepper, cumin seeds, chopped ginger, curry leaves and asafoetida. Sauté briefly until aromatic.",
+      "Pour the tempering over the cooked rice and dal mixture. Mix everything together while still warm.",
+      "Add a little more ghee if desired and serve hot.",
+    ],
+    tips: [
+      "Soak the rice and roasted dal for 15 minutes before cooking: they cook through faster and mash more easily.",
+      "Pongal thickens as it sits. A little hot water, stirred in before the tempering, brings it back to soft and creamy.",
+      "Mix the tempering in while the pongal is still warm, so the ghee and the aromas spread through it. A spoon more of ghee on top never hurts.",
+    ],
+    flavourNote:
+      "The beauty of Ven Pongal lies in its simplicity. Rice and moong dal create a soft, comforting base, while black pepper brings warmth, cumin adds an earthy aroma and ginger contributes a fresh, gently pungent note. Ghee carries these aromas through the dish and gives Pongal its characteristic richness. The tempering is what transforms a simple rice and lentil preparation into something so flavourful.",
   },
 ];
 

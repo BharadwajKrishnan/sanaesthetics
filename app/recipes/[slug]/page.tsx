@@ -79,11 +79,14 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
                   <div className="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-ink/85">
                     {recipe.intro.map((paragraph) => (
                       <p key={paragraph.slice(0, 24)}>
-                        {/* Every second piece sits between a pair of ** */}
-                        {paragraph.split("**").map((piece, i) => (i % 2 ? <strong key={piece} className="font-semibold text-ink">{piece}</strong> : piece))}
+                        <RichText text={paragraph} />
                       </p>
                     ))}
-                    {recipe.serve && <p className="font-medium text-ink">{recipe.serve}</p>}
+                    {recipe.serve && (
+                      <p className="font-medium text-ink">
+                        <RichText text={recipe.serve} />
+                      </p>
+                    )}
                   </div>
 
                   <dl className="mt-6 grid grid-cols-3 gap-3 border-y border-line py-3">
@@ -119,12 +122,24 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
                 <div className="max-w-3xl">
                   <h2 className="reveal font-serif text-2xl font-semibold sm:text-3xl">Method</h2>
                   <ol className="mt-4">
-                    {recipe.steps.map((step, i) => (
-                      <li key={step.slice(0, 24)} className="reveal grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-b border-line py-4 first:border-t sm:grid-cols-[3rem_minmax(0,1fr)]" style={{ ["--d" as string]: `${(i % 4) * 60}ms` }}>
-                        <span className="font-serif text-2xl font-semibold leading-none text-maroon">{String(i + 1).padStart(2, "0")}</span>
-                        <p className="text-[1.0625rem] leading-relaxed text-ink/85">{step}</p>
-                      </li>
-                    ))}
+                    {recipe.steps.map((step, i) => {
+                      const text = typeof step === "string" ? step : step.text;
+                      const aside = typeof step === "string" ? undefined : step.aside;
+                      return (
+                        <li key={text.slice(0, 24)} className="reveal grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-b border-line py-4 first:border-t sm:grid-cols-[3rem_minmax(0,1fr)]" style={{ ["--d" as string]: `${(i % 4) * 60}ms` }}>
+                          <span className="font-serif text-2xl font-semibold leading-none text-maroon">{String(i + 1).padStart(2, "0")}</span>
+                          <div>
+                            <p className="text-[1.0625rem] leading-relaxed text-ink/85">{text}</p>
+                            {aside && (
+                              <div className="mt-3 rounded-lg border border-line/80 bg-parchment px-4 py-3">
+                                <p className="font-sans text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-maroon">{aside.title}</p>
+                                <p className="mt-1 text-[0.95rem] leading-relaxed text-ink/85">{aside.text}</p>
+                              </div>
+                            )}
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ol>
 
                   <RecipeVideo recipe={recipe} />
@@ -176,6 +191,32 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
       <SiteFooter />
     </>
   );
+}
+
+// A paragraph of the story: a stretch between a pair of ** is bold, and [text](/recipes/slug) is a link to another recipe.
+function RichText({ text }: { text: string }) {
+  return text.split("**").map((piece, i) =>
+    i % 2 ? (
+      <strong key={piece} className="font-semibold text-ink">
+        {piece}
+      </strong>
+    ) : (
+      <Linked key={piece} text={piece} />
+    ),
+  );
+}
+
+function Linked({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/);
+  return parts.map((part) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!m) return part;
+    return (
+      <Link key={part} href={m[2]} className="font-medium text-maroon underline decoration-maroon/40 underline-offset-4 transition-colors hover:decoration-maroon">
+        {m[1]}
+      </Link>
+    );
+  });
 }
 
 // The finished dish, beside the title.
