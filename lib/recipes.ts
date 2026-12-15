@@ -55,6 +55,9 @@ export type Recipe = {
   tipsLink?: { text: string; articleSlug: string };
   // A short note on how the ingredients work together, shown in its own box under the kitchen tips.
   flavourNote?: string;
+  // What to eat the dish with, when that is more than a line: shown in its own box at the end, instead of `serve`.
+  // Links work here as in the story.
+  servingSuggestion?: string;
   // The newsletter issue that talks about this dish, and why it is worth reading after the recipe.
   issueSlug?: string;
   readMore?: string;
@@ -678,6 +681,77 @@ export const recipes: Recipe[] = [
     ],
     flavourNote:
       "The beauty of Ven Pongal lies in its simplicity. Rice and moong dal create a soft, comforting base, while black pepper brings warmth, cumin adds an earthy aroma and ginger contributes a fresh, gently pungent note. Ghee carries these aromas through the dish and gives Pongal its characteristic richness. The tempering is what transforms a simple rice and lentil preparation into something so flavourful.",
+  },
+  {
+    slug: "mysore-rasam",
+    title: "Mysore Rasam",
+    tamil: "மைசூர் ரசம்",
+    category: "main-dish",
+    eyebrow: "Tamarind, toor dal and coconut · Karnataka",
+    summary:
+      "A rasam with its roots in the royal city of Mysore: tamarind, tomato and toor dal with a freshly ground powder of roasted spices and coconut, tangy, gently sweet and warming.",
+    cover: "/images/mysore-rasam.webp",
+    coverAlt: "Mysore rasam in a steel pot, seen from above: a frothy golden-orange rasam with pieces of tomato, curry leaves, coriander and mustard seeds",
+    intro: [
+      "I still remember that, as a child, I was not particularly fond of **Mysore rasam**. It had a slightly sweet note, which wasn’t quite to my liking back then!",
+      "Things changed when I started cooking on my own and wanted to bring more variety into my everyday meals. I decided to try making my own version of Mysore rasam, and gradually, it became something I really enjoyed.",
+      "As its name suggests, Mysore rasam has its roots in Karnataka, particularly the royal city of Mysore. What makes it special is its distinctive blend of spices, coconut and tamarind, bringing together a lovely balance of tanginess, gentle sweetness and warmth.",
+    ],
+    serves: "4",
+    prepTime: "15 minutes",
+    cookTime: "25 minutes",
+    ingredients: [
+      {
+        group: "For the dal",
+        items: ["¼ cup toor dal", "1½ cups water (for cooking the dal)"],
+      },
+      {
+        group: "For the rasam",
+        items: [
+          "1 medium tomato, chopped",
+          "1 small lemon-sized ball of tamarind",
+          "2½ to 3 cups water",
+          "¼ tsp turmeric powder",
+          "1 to 1½ tsp jaggery (adjust to taste)",
+          "Salt, to taste",
+          "A few curry leaves",
+          "2 tbsp chopped coriander leaves",
+        ],
+      },
+      {
+        group: "For the freshly ground powder",
+        items: [
+          "1½ tsp coriander seeds",
+          "1 tsp cumin seeds",
+          "½ tsp black pepper",
+          "3 to 4 dried red chillies or Byadagi chillies",
+          "1 tbsp chana dal",
+          "1 tbsp grated coconut",
+        ],
+      },
+      {
+        group: "For the tempering",
+        items: ["1 tsp ghee", "½ tsp mustard seeds", "A pinch of asafoetida (hing)", "A few curry leaves"],
+      },
+    ],
+    steps: [
+      "Wash the toor dal and pressure cook it with the water until soft and completely cooked. Mash well and keep aside.",
+      "Soak the tamarind in warm water for about 10 minutes. Extract the juice and discard the pulp.",
+      "Heat a small pan. Add the chana dal and roast until lightly golden. Add the coriander seeds, dried red chillies, cumin and black pepper, and roast gently until aromatic. Finally, add the grated coconut and roast briefly.",
+      "Allow everything to cool, then grind into a slightly coarse powder using a little water. Some households make it as a paste too.",
+      "In a pot, combine the tamarind extract, chopped tomato, turmeric, curry leaves and salt. Add about 1½ cups of water and simmer until the raw smell of the tamarind disappears and the tomato softens.",
+      "Stir in the freshly ground spices and simmer for 3 to 4 minutes.",
+      "Add the mashed toor dal, jaggery and the remaining water. Adjust the consistency to your liking. Let the rasam heat gently until frothy. Avoid boiling it vigorously for too long.",
+      "For the tempering, heat the ghee in a small pan. Add the mustard seeds and allow them to splutter. Add the asafoetida and curry leaves, then pour the tempering over the rasam.",
+      "Garnish with the chopped coriander leaves. Serve hot with rice, topped with ghee, or enjoy it as a warm soup.",
+    ],
+    tips: [
+      "Add the coconut last when roasting the spices. It needs only a brief turn in the pan.",
+      "Start with the smaller amount of jaggery and taste before adding more. It should bring a gentle sweetness, not make the rasam sweet.",
+      "Once the dal is in, take the pot off the heat when the rasam turns frothy, rather than letting it boil hard.",
+    ],
+    servingSuggestion:
+      "Mysore rasam pairs beautifully with steamed rice, a little [ghee](/recipes/homemade-ghee) and a simple vegetable poriyal. It is also lovely to drink on its own.",
   },
 ];
 
