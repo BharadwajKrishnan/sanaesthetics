@@ -642,6 +642,110 @@ function CoconutBody() {
   );
 }
 
+// Issue 7: the forms rice takes in a South Indian kitchen, as the table in the author's document.
+const RICE_FORMS = [
+  { name: "Whole rice", note: "Rice grains cooked in water until soft. This is the most familiar form and is used in everyday meals.", dishes: "Steamed rice, Ven Pongal, Sakkarai Pongal" },
+  { name: "Rice flour", note: "Rice grains are dried and ground into a fine powder. It is used to prepare dough, dumplings and snacks.", dishes: "Idiyappam, Kozhukattai, Murukku" },
+  { name: "Flattened rice (Aval)", note: "Rice is softened, flattened into thin flakes and dried. It cooks quickly and is commonly used for breakfast and snacks.", dishes: "Aval upma, Sweet aval" },
+  { name: "Puffed rice (Pori)", note: "Rice is processed using heat so that the grains puff up and become light and crisp.", dishes: "Pori urundai, Spiced pori" },
+  { name: "Rice batter", note: "Rice is soaked and ground, often with urad dal, to make a batter. Fermentation helps develop its characteristic texture and flavour.", dishes: "Idli, Dosa, Appam" },
+];
+
+function RiceBody() {
+  return (
+    <>
+      <p>
+        There is one ingredient you will almost always find in my kitchen. It is something I grew up eating, something I cook with
+        regularly, and something that finds its way into so many different dishes.
+      </p>
+      {/* The author asked for an eye-catching box around this line. */}
+      <aside className="my-10 rounded-xl bg-maroon px-6 py-10 text-center sm:py-12">
+        <span aria-hidden="true" className="mx-auto block h-px w-16 bg-brass" />
+        <p className="my-5 font-serif text-5xl font-semibold leading-none text-cream sm:text-6xl">It is rice.</p>
+        <span aria-hidden="true" className="mx-auto block h-px w-16 bg-brass" />
+      </aside>
+      <p>
+        Think of a comforting bowl of <RecipeLink slug="ven-pongal">Ven Pongal</RecipeLink>. Soft rice and moong dal, gently
+        flavoured with black pepper, cumin, ginger and curry leaves, finished with a generous spoonful of ghee. Or a simple bowl of
+        steamed rice served with sambar, rasam or a vegetable curry.
+      </p>
+      <p>
+        Mixed rice is another lovely way rice finds its place in our everyday cooking. From tangy lemon rice and tamarind rice to
+        comforting coconut rice and flavourful curd rice, each preparation brings together rice, spices and a few simple
+        ingredients to create something unique. They are simple, convenient and full of flavour, often making a meal on their own.
+      </p>
+      <p>These are familiar meals, yet each one shows how important rice is in our everyday cooking!!</p>
+      <p>
+        In South Indian kitchens, rice is much more than a staple. It is part of our everyday meals, festive preparations and food
+        traditions. The same ingredient can take on so many different forms and textures, depending on how we prepare it.
+      </p>
+
+      <h2>Rice in Everyday Meals and Celebrations</h2>
+      <p>
+        For many of us, the most familiar form of rice is a pot of freshly cooked rice. It is at the centre of an everyday South
+        Indian meal, usually accompanied by sambar, rasam, <RecipeLink slug="vathakuzhambu">kuzhambu</RecipeLink>, curd or a
+        selection of vegetable preparations.
+      </p>
+      <p>
+        There is something comforting about this simplicity. A little rice, a spoonful of ghee and perhaps some{" "}
+        <RecipeLink slug="mysore-rasam">rasam</RecipeLink> can make a satisfying meal. Rice also brings everything on the plate
+        together, allowing the flavours of the accompanying dishes to shine.
+      </p>
+      <p>
+        Beyond everyday meals, rice has a special place in celebrations and traditions. A festive meal would hardly feel complete
+        without rice in some form. Sweet preparations such as sakkarai pongal are made with rice, lentils, jaggery and ghee.
+      </p>
+      <p>
+        In many South Indian families, rice is associated with important milestones in life — from a baby&apos;s first solid food
+        to weddings and even funeral rites. It is interesting how one humble ingredient finds a place in moments that mark both
+        beginnings and endings.
+      </p>
+      <p>
+        One of my fondest childhood memories is sitting on the kitchen countertop beside my mother as she made dosas, one after
+        another. I would watch her spread the batter, wait for the edges to turn crisp and look forward to eating them hot, with
+        her delicious chutneys. There was something special about those moments — the familiar sounds and aromas of the kitchen,
+        and the anticipation of the next crispy dosa. Looking back, these are the simple food memories I cherish the most.
+      </p>
+
+      <h2>One Ingredient, Many Possibilities</h2>
+      <p>
+        What makes rice particularly interesting is how many different forms it can take. It can be cooked as whole grains, dried
+        and ground into flour, flattened into flakes, puffed into light and crisp grains, or soaked and ground into batter.
+      </p>
+      {/* The author asked for this paragraph in double quotes. */}
+      <p className="font-serif text-2xl font-medium">
+        “These are not different varieties of rice, but different forms in which we use this familiar grain. Each form lends itself
+        to a different preparation, texture and experience.”
+      </p>
+
+      <h3>Different Forms of Rice in a South Indian Kitchen</h3>
+      <dl className="mt-6 divide-y divide-line border-y border-line">
+        {RICE_FORMS.map((row) => (
+          <div key={row.name} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-5">
+            <dt className="font-serif text-xl font-semibold text-maroon">{row.name}</dt>
+            <dd className="leading-relaxed text-ink/80">
+              {row.note}
+              <span className="mt-2 block text-left text-[0.95rem] text-ink">
+                <span className="mr-2 text-xs font-medium uppercase tracking-[0.2em] text-maroon">Examples of dishes</span>
+                {row.dishes}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <p>
+        When I think about rice, I realise how easily we take this humble ingredient for granted. It is always there in my kitchen,
+        ready to become a simple meal, a favourite breakfast, a snack or something prepared for a special occasion.
+      </p>
+      <p>
+        The ingredient remains familiar, but the possibilities seem endless. Perhaps that is why rice is something I never run out
+        of — not just in my pantry, but also in the ideas and memories it brings to my kitchen.
+      </p>
+    </>
+  );
+}
+
 export const posts: Post[] = [
   {
     slug: "arusuvai-where-tradition-meets-taste",
@@ -745,6 +849,18 @@ export const posts: Post[] = [
     coverAlt: "A steel bowl of freshly grated coconut with four green chillies laid across it, on a wooden board, seen from above",
     readingTime: "3 min read",
     Body: CoconutBody,
+  },
+  {
+    slug: "the-ingredient-i-never-run-out-of",
+    title: "The Ingredient I Never Run Out Of",
+    eyebrow: "Issue 7",
+    excerpt:
+      "Steamed for an everyday meal, ground into flour, flattened, puffed or soaked for batter: the forms rice takes in Sandhya's kitchen, its place in celebrations and milestones, and a childhood memory of dosas hot off the pan.",
+    teaser:
+      "It is on the plate every day, at every festival and at life's milestones. How does one grain become a meal, a breakfast, a snack and a sweet?",
+    coverAlt: "A drawn South Indian thali",
+    readingTime: "3 min read",
+    Body: RiceBody,
   },
 ];
 
