@@ -858,7 +858,8 @@ export const posts: Post[] = [
       "Steamed for an everyday meal, ground into flour, flattened, puffed or soaked for batter: the forms rice takes in Sandhya's kitchen, its place in celebrations and milestones, and a childhood memory of dosas hot off the pan.",
     teaser:
       "It is on the plate every day, at every festival and at life's milestones. How does one grain become a meal, a breakfast, a snack and a sweet?",
-    coverAlt: "A drawn South Indian thali",
+    cover: "/images/rice-in-hand.webp",
+    coverAlt: "A handful of raw white rice held over a container full of rice, a few grains falling from the fingers",
     readingTime: "3 min read",
     Body: RiceBody,
   },
