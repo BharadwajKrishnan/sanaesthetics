@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Zoomable } from "@/components/Zoomable";
 import Link from "next/link";
+import { recipeLink } from "@/lib/recipes";
 
 // Flavour science articles. Add one here and it gets its own page at /flavour-science/<slug>.
 
@@ -865,6 +866,243 @@ function PairingBody() {
   );
 }
 
+const STARCH_PICTURE = "/images/rice-starch-molecules.webp";
+const STARCH_ALT =
+  "The two starches in rice, drawn as chains of glucose rings: amylose, a mostly straight chain joined by alpha 1-4 linkages, which contributes to firmer, less sticky rice; and amylopectin, a branched chain with alpha 1-6 linkages at the branch points, which contributes to softer, stickier textures. Below them, a single glucose molecule, the building block of both";
+const GELATINISATION_PICTURE = "/images/rice-starch-gelatinisation.webp";
+const GELATINISATION_ALT =
+  "Starch gelatinisation in three drawings: a dry rice grain, where the starch granules are tightly packed; the grain with water and heat, where the granules absorb water and swell; and the gelatinised grain, where the starch has lost its original structure and the grain is soft";
+
+// Three preparations from the same grain. The subject of the classes, so shown blurred, as the author asked in her comment.
+const RICE_PREPARATIONS = [
+  { name: "Steamed rice", what: "The grains absorb water and soften while retaining much of their individual shape." },
+  {
+    name: "Ven Pongal",
+    what: "Rice and moong dal are cooked together with more water until they become soft and cohesive, creating its characteristic creamy texture.",
+  },
+  {
+    name: "Rice porridge",
+    what: "More water and prolonged cooking allow the grains to soften further and partially break apart, creating a thicker consistency.",
+  },
+];
+
+const ARTICLE_LINK = "font-medium text-maroon underline decoration-maroon/40 underline-offset-[5px] hover:decoration-maroon";
+
+function RiceBody() {
+  return (
+    <>
+      <p>
+        Rice is one of the simplest ingredients in our kitchen. A little water, some heat and a handful of grains are often all we need to
+        prepare a bowl of steamed rice. Yet, depending on how we cook it and what we add to it, rice can become fluffy and separate, soft
+        and creamy, or rich and full of flavour.
+      </p>
+      <p>
+        Have you ever wondered what happens to a grain of rice as it cooks? Or why the same rice can have such different textures in a bowl
+        of steamed rice, a comforting{" "}
+        <a {...recipeLink("ven-pongal")} className={ARTICLE_LINK}>
+          Ven Pongal
+        </a>{" "}
+        or a soft rice porridge?
+      </p>
+      <p>
+        The answer lies in the way rice interacts with water and heat, and in how the ingredients we add contribute to its final flavour.
+      </p>
+
+      <h2>What Is Inside a Grain of Rice?</h2>
+      <p>
+        Rice is made up largely of starch, which is the main component responsible for its texture when cooked. This starch consists
+        primarily of two types of molecules: <strong>amylose and amylopectin</strong>.
+      </p>
+      <p>Although both are forms of starch, they behave a little differently.</p>
+      <figure>
+        <div className="relative">
+          <Image src={STARCH_PICTURE} alt={STARCH_ALT} width={1536} height={1024} quality={90} sizes="(min-width: 1024px) 48rem, 90vw" className="w-full rounded-sm" />
+          <Zoomable src={STARCH_PICTURE} alt={STARCH_ALT} />
+        </div>
+      </figure>
+      <p>
+        <strong>Amylose</strong> has a relatively straight molecular structure and generally contributes to firmer, less sticky cooked
+        rice. <strong>Amylopectin</strong> has a highly branched structure and tends to contribute to softer and stickier textures.
+      </p>
+      <p>
+        The proportions of these two starch components vary between <strong>rice types.</strong> This is one reason why some rice cooks
+        into separate, fluffy grains, while other rice becomes softer and more cohesive.
+      </p>
+      {/* Boxed, as the author asked in her comment on this sentence. */}
+      <aside className="my-8 rounded-r-xl border-l-4 border-maroon bg-parchment p-6 sm:p-7">
+        <p className="text-left font-serif text-[1.35rem] font-medium leading-snug text-ink">
+          So, even before we start cooking, the nature of the grain has an influence on the final dish.
+        </p>
+      </aside>
+
+      <h2>When Rice Meets Water and Heat</h2>
+      <p>
+        Cooking rice is much more than simply boiling grains in water. It involves a process called <strong>starch gelatinisation</strong>.
+      </p>
+      <p>The amount of water, cooking temperature and duration all influence the final texture.</p>
+      <figure>
+        <div className="relative">
+          <Image src={GELATINISATION_PICTURE} alt={GELATINISATION_ALT} width={1536} height={1024} quality={90} sizes="(min-width: 1024px) 48rem, 90vw" className="w-full rounded-sm" />
+          <Zoomable src={GELATINISATION_PICTURE} alt={GELATINISATION_ALT} />
+        </div>
+      </figure>
+      <p>
+        When rice is heated in the presence of water, the starch granules absorb moisture and begin to swell. As the temperature rises,
+        their internal structure changes and they lose much of their original organisation. This makes the grains softer and easier to eat.
+      </p>
+      <p>
+        Some starch also escapes from the surface of the grains into the surrounding water. Depending on the rice type and cooking method,
+        this can contribute to the stickiness of the cooked rice.
+      </p>
+      <p>Think about three familiar preparations:</p>
+      {/* Blurred, as the author asked in her comment on these three: how the same grain becomes each of them is for the classes. */}
+      <div className="relative mt-6 overflow-hidden">
+        <ul aria-hidden="true" className="pointer-events-none grid select-none gap-5 bg-parchment px-6 py-8 text-base leading-relaxed blur-[5px] sm:px-8">
+          {RICE_PREPARATIONS.map((row) => (
+            <li key={row.name}>
+              <strong className="text-maroon">{row.name}:</strong> {row.what}
+            </li>
+          ))}
+        </ul>
+        <div className="absolute inset-0 flex items-center justify-center p-4">
+          <aside className="w-full max-w-xl rounded-r-xl border-l-4 border-maroon bg-cream p-6 shadow-xl shadow-ink/15 sm:p-8">
+            <p className="text-left font-serif text-2xl font-semibold">This is what we cook in my classes.</p>
+            <p className="mt-3 leading-relaxed text-ink/85">
+              We take the same rice to three different textures, and see what the water and the cooking time are doing each time.
+            </p>
+            <p className="mt-4">
+              <Link href="/#sessions" className={ARTICLE_LINK}>
+                See the sessions
+              </Link>
+            </p>
+          </aside>
+        </div>
+      </div>
+      <p>
+        It is fascinating that a simple change in the amount of water and cooking time can transform the texture so completely.
+      </p>
+
+      <h2>Where Does the Flavour Come From?</h2>
+      <p>
+        Rice has a relatively mild flavour of its own. Its real beauty lies in how well it works with other ingredients. In South Indian
+        cooking, we rarely think of rice as just a cooked grain.
+      </p>
+      <p>
+        Think about some of the rice preparations we make at home. We bring it together with spices, herbs, coconut, pulses, ghee and
+        ingredients such as lemon and tamarind. Each contributes something different to the final flavour.
+      </p>
+
+      <h3>The role of ghee and oil</h3>
+      <p>
+        Ghee is an important part of many rice preparations. In Ven Pongal, for example, it brings a rich, buttery aroma that complements
+        the mild flavour of rice and dal.
+      </p>
+      <p>
+        <a {...articleLink("why-does-fat-carry-flavour")} className={ARTICLE_LINK}>
+          Fat
+        </a>{" "}
+        also helps dissolve and distribute many aroma compounds from spices. This is one reason why tempering spices in ghee or oil can
+        make such a difference to the overall aroma of a dish.
+      </p>
+
+      <h3>The aroma of tempering</h3>
+      <p>
+        Mustard seeds, cumin, black pepper, curry leaves and asafoetida are familiar ingredients in our kitchens. When heated in oil or
+        ghee, they release aromatic compounds that contribute to the character of a dish.
+      </p>
+      <p>
+        The temperature and duration of heating matter. Too little heat may not release enough aroma, while excessive heating can make
+        spices bitter or burn delicate ingredients. A simple{" "}
+        <a {...articleLink("when-ingredients-meet-heat")} className={ARTICLE_LINK}>
+          tempering
+        </a>{" "}
+        can therefore transform a bowl of otherwise plain rice.
+      </p>
+
+      <h3>The freshness of citrus and tamarind</h3>
+      <p>
+        In lemon rice, citrus juice gives a bright, fresh tanginess that balances the richness of the tempering and the nuttiness of
+        roasted groundnuts.
+      </p>
+      <p>
+        In tamarind rice, tamarind provides a deeper, more rounded sourness. Combined with roasted spices and sesame, it creates a much
+        more complex flavour.
+      </p>
+      <p>
+        Acidity does not simply make a dish sour. It also changes how we perceive the other flavours, helping balance richness and bringing
+        freshness to the overall preparation.
+      </p>
+
+      <h3>The gentle richness of coconut</h3>
+      <p>
+        <a {...articleLink("the-science-behind-a-beautiful-pairing")} className={ARTICLE_LINK}>
+          Coconut
+        </a>{" "}
+        is another ingredient that works beautifully with rice. In coconut rice, freshly grated coconut contributes a mild sweetness, a
+        characteristic aroma and a little richness.
+      </p>
+      <p>
+        Together with mustard seeds, curry leaves, chillies and other tempering ingredients, it creates a preparation that is simple but
+        full of flavour.
+      </p>
+
+      <h2>Altogether…</h2>
+      {/* In a small box, as the author asked in her comment on this paragraph. */}
+      <aside className="my-6 rounded-r-xl border-l-4 border-brass bg-parchment p-5 sm:p-6">
+        <p className="text-base leading-relaxed text-ink">
+          The starch within the grain determines much of its texture. Water and heat transform that starch, allowing us to create
+          everything from separate, tender grains to soft and creamy preparations. The ingredients we add then bring aroma, acidity,
+          richness, sweetness and warmth.
+        </p>
+      </aside>
+      <p>
+        There is a lovely relationship between the science of cooking rice and the way we use it in our kitchens. Perhaps that is what
+        makes rice such a wonderful ingredient to work with. It is simple in itself, but it gives us so many possibilities.
+      </p>
+
+      <h2>There Is More to the Story of Rice</h2>
+      <p>
+        What we have explored here is only one part of the story of{" "}
+        <a href="/newsletter/the-ingredient-i-never-run-out-of" target="_blank" rel="noopener" className={ARTICLE_LINK}>
+          rice
+        </a>
+        . There is so much more to discover about this familiar grain.
+      </p>
+      {/* Blurred, as the author asked in her comment on these three paragraphs, with an invitation to subscribe and to the classes. */}
+      <div className="relative mt-6 overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none select-none space-y-5 bg-parchment px-6 py-8 text-base leading-relaxed blur-[5px] sm:px-8">
+          <p>
+            In the articles to come, I would love to explore how different types of rice behave, how the same grain takes on different
+            forms – from rice flour and flattened rice (aval) to puffed rice (pori) and fermented batter – and what happens to rice during
+            fermentation.
+          </p>
+          <p>
+            Each transformation brings its own textures, flavours and possibilities, along with some fascinating science. An ingredient we
+            often take for granted has so many stories waiting to be explored.
+          </p>
+          <p>And I look forward to discovering them, one grain at a time.</p>
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center p-4">
+          <aside className="w-full max-w-xl rounded-r-xl border-l-4 border-maroon bg-cream p-6 shadow-xl shadow-ink/15 sm:p-8">
+            <p className="text-left font-serif text-2xl font-semibold">Want to follow the rest of the story?</p>
+            <p className="mt-3 leading-relaxed text-ink/85">
+              Subscribe for the letters to come, and join a class to see these transformations for real.
+            </p>
+            <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+              <Link href="/#subscribe" className={ARTICLE_LINK}>
+                Subscribe to the newsletter
+              </Link>
+              <Link href="/#sessions" className={ARTICLE_LINK}>
+                See the sessions
+              </Link>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export const articles: Article[] = [
   {
     slug: "when-ingredients-meet-heat",
@@ -926,6 +1164,19 @@ export const articles: Article[] = [
     coverAspect: "aspect-[3/2]",
     readingTime: "4 min read",
     Body: PairingBody,
+  },
+  {
+    slug: "the-science-of-rice",
+    title: "The Science of Rice: From a Simple Grain to a Flavourful Meal",
+    eyebrow: "Flavour science · Rice",
+    excerpt:
+      "What is inside a grain of rice, what water and heat do to its starch, and how ghee, tempering, citrus, tamarind and coconut turn a mild grain into a flavourful meal.",
+    // The first two grains of the gelatinisation drawing; the whole drawing is in the article.
+    cover: "/images/rice-starch-gelatinisation-cover.webp",
+    coverAlt: "A dry rice grain and, after water and heat, the same grain swollen with absorbed water, drawn in pencil and watercolour",
+    coverAspect: "aspect-[16/10]",
+    readingTime: "4 min read",
+    Body: RiceBody,
   },
 ];
 
