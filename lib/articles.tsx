@@ -929,8 +929,9 @@ function RiceBody() {
         into separate, fluffy grains, while other rice becomes softer and more cohesive.
       </p>
       {/* Boxed, as the author asked in her comment on this sentence. */}
-      <aside className="my-8 rounded-r-xl border-l-4 border-maroon bg-parchment p-6 sm:p-7">
-        <p className="text-left font-serif text-[1.35rem] font-medium leading-snug text-ink">
+      {/* One line from lg up: the type scales with the box (cqw) so the sentence never wraps there. On narrower screens it wraps. */}
+      <aside className="my-8 rounded-r-xl border-l-4 border-maroon bg-parchment px-5 py-6 [container-type:inline-size] sm:py-7">
+        <p className="text-balance text-left font-serif text-[1.35rem] font-medium leading-snug text-ink lg:whitespace-nowrap lg:text-[min(2.75cqw,1.35rem)]">
           So, even before we start cooking, the nature of the grain has an influence on the final dish.
         </p>
       </aside>
